@@ -1,0 +1,22 @@
+# служебные файлы Cursor
+.cursor/
+
+# мусор операционной системы
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# другие редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# секреты и журналы
+.env
+.env.*
+*.log
