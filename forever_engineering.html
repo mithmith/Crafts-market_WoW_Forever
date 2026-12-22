@@ -2806,20 +2806,19 @@ const GoldScout = {
     return quotes;
   },
 };
-function createRepository(profile, base) {
+function createRepository() {
   const cache = new Map();
-  async function get(path) {
-    const r = await fetch("https://auctionhouse.tk.gg/api/" + path, { signal: AbortSignal.timeout(25000) });
-    if (!r.ok) throw Error(r.status);
-    return r.json();
-  }
   return async (key, force = false) => {
     const hit = cache.get(key);
     if (!force && hit && Date.now() - hit.time < 3600000) return { ...hit, cached: true };
-    const catalog = base;
-    const market = await get("m/" + key);
+    const response = await fetch("https://auctionhouse.tk.gg/api/m/" + key, {
+      signal: AbortSignal.timeout(25000),
+      cache: force ? "no-cache" : "default",
+    });
+    if (!response.ok) throw Error(response.status);
+    const market = await response.json();
     if (market?.house?.key !== key || !market.items?.length) throw Error("Empty or mismatched market");
-    const result = { catalog, market, quotes: GoldScout.market(market), time: Date.now() };
+    const result = { market, quotes: GoldScout.market(market), time: Date.now() };
     cache.set(key, result);
     return result;
   };
@@ -3571,8 +3570,8 @@ function renderAcquisition(
 
 // Application composition. All mutable UI state belongs to this instance.
 function start(profile) {
-  const raw = readBlock("catalog"),
-    base = GoldScout.catalog(raw, profile),
+  const db = GoldScout.catalog(readBlock("catalog"), profile),
+    { recipes: list, by } = db,
     snapshot = readBlock("snapshot"),
     houses = readBlock("markets");
   const {
@@ -3594,7 +3593,7 @@ function start(profile) {
   } = readBlock("acquisition", {});
   const templates = readBlock("templates"),
     storage = createStorage(profile),
-    request = createRepository(profile, base);
+    request = createRepository();
   const winMin = profile.thresholds || { roi: 15, minp: 15, sales: 5 };
   const classic = new Set(classicIds),
     branch = (i) => (classic.has(+i) ? "classic" : "forever");
@@ -3620,10 +3619,7 @@ function start(profile) {
   document.getElementById("app").innerHTML = ui[locale];
   let engine,
     currentMarket,
-    db = base,
     M = {},
-    list = [],
-    by = {},
     results = [],
     sort = "total",
     dir = -1,
@@ -3729,7 +3725,7 @@ function start(profile) {
   const nameOf = (i) => (!en && ru[i]) || english(i),
     category = (c) => (!en && cats[c]) || c;
   function icon(i) {
-    let url = db.items[i]?.icon || M[i]?.icon || base.items[i]?.icon;
+    let url = db.items[i]?.icon || M[i]?.icon;
     return (
       '<a target=_blank data-item="' +
       i +
@@ -3747,14 +3743,11 @@ function start(profile) {
     );
   }
 
-  function init(d, m, msg, quotes = GoldScout.market(m)) {
+  function init(m, msg, quotes = GoldScout.market(m)) {
     currentMarket = m;
     syncMarket();
     $("rows").inert = false;
     $("cart").disabled = false;
-    db = d;
-    list = d.recipes;
-    by = d.by;
     M = quotes;
     t = m.t;
     key = m.house.key;
@@ -3810,13 +3803,11 @@ function start(profile) {
     }
 
     if (n !== seq || !response) return;
-    const { catalog, market, quotes, cached } = response;
+    const { market, quotes, cached } = response;
     init(
-      catalog,
       market,
       (cached ? (en ? "Cached · " : "Кеш · ") : "") +
-        "GoldScout" +
-        (catalog === base ? (en ? " · bundled recipes" : " · встроенные рецепты") : ""),
+        (en ? "GoldScout · bundled recipes" : "GoldScout · встроенные рецепты"),
       quotes,
     );
   }
@@ -4441,7 +4432,7 @@ function start(profile) {
       HEIRLOOM: "#00ccff",
       WOW_TOKEN: "#00ccff",
     };
-    const quality = db.items[i]?.q ?? M[i]?.q ?? base.items[i]?.q;
+    const quality = db.items[i]?.q ?? M[i]?.q;
     const key = typeof quality === "number" ? Object.keys(colors)[quality] : String(quality).toUpperCase();
     return Object.hasOwn(colors, key) ? colors[key] : "inherit";
   }
@@ -4500,9 +4491,9 @@ function start(profile) {
       if (id !== "cat") $(id)[$(id).type === "checkbox" ? "checked" : "value"] = values[id];
     document.querySelectorAll("details").forEach((d, j) => (d.open = opened[j]));
     init(
-      db,
       currentMarket,
       currentMarket === snapshot ? (en ? "Bundled snapshot" : "Встроенный снимок") : "GoldScout",
+      M,
     );
     $("cat").value = values.cat;
     render();
@@ -4571,7 +4562,7 @@ function start(profile) {
     }
   });
   bind();
-  init(base, snapshot, en ? "Bundled snapshot" : "Встроенный снимок");
+  init(snapshot, en ? "Bundled snapshot" : "Встроенный снимок");
   load();
   window.addEventListener("storage", (event) => {
     if (event.key !== "forever.language") return;
