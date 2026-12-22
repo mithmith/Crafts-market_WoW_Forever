@@ -1,4 +1,16 @@
+<p align="center">
+  <a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">
+    <img src="images/cover_main.png" alt="Forever Crafting Market" width="100%">
+  </a>
+</p>
+
 # Forever Crafting Market
+
+<p align="center">
+  <a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">
+    <img alt="Открыть проект" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-GitHub_Pages-eabb7a?style=for-the-badge&amp;labelColor=0e2124&amp;logo=githubpages&amp;logoColor=eabb7a">
+  </a>
+</p>
 
 В World of Warcraft: Forever готовый предмет на аукционе может стоить дорого, а после материалов, комиссии и залога крафт всё равно уходит в минус. Часть реагентов выгоднее взять у торговца, часть скрафтить самой, и глазами это считать долго.
 
