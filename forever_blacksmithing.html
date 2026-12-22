@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
 <title>Forever Crafting Market · v4.7</title>
 <style>
 * {
@@ -4009,14 +4009,40 @@ function createStorage(profile) {
   const keys = {
     settings: profile.legacySettings || prefix + "settings",
     favorites: profile.legacyFavorites || prefix + "favorites",
-    language: prefix + "language",
+    language: "forever.language",
   };
+  const legacyLanguageKeys = [
+    "forever.home.language",
+    "lwLanguage",
+    "forever.v4.alchemy.language",
+    "forever.v4.blacksmithing.language",
+    "forever.v4.cooking.language",
+    "forever.v4.engineering.language",
+    "forever.v4.leatherworking.language",
+    "forever.v4.tailoring.language",
+  ];
+  function validLang(value) {
+    return value === "ru" || value === "en" ? value : null;
+  }
+  function readLanguage(def) {
+    let raw = validLang(localStorage.getItem(keys.language));
+    if (raw) return raw;
+    for (const key of legacyLanguageKeys) {
+      raw = validLang(localStorage.getItem(key));
+      if (raw) {
+        localStorage.setItem(keys.language, raw);
+        return raw;
+      }
+    }
+    return def;
+  }
   return {
     read(k, def) {
       try {
+        if (k === "language") return readLanguage(def);
         let raw = localStorage.getItem(keys[k]);
         if (raw === null) return def;
-        return k === "language" ? raw : (JSON.parse(raw) ?? def);
+        return JSON.parse(raw) ?? def;
       } catch {
         return def;
       }
@@ -4769,7 +4795,7 @@ function start(profile) {
         .replaceAll("{{icon}}", iconMarkup),
     ]),
   );
-  let locale = storage.read("language", "ru") === "en" ? "en" : "ru",
+  let locale = storage.read("language", "en") === "ru" ? "ru" : "en",
     en = locale === "en";
   document.getElementById("app").innerHTML = ui[locale];
   let engine,
@@ -5727,6 +5753,15 @@ function start(profile) {
   bind();
   init(base, snapshot, en ? "Bundled snapshot" : "Встроенный снимок");
   load();
+  window.addEventListener("storage", (event) => {
+    if (event.key !== "forever.language") return;
+    const next = event.newValue === "ru" ? "ru" : "en";
+    if (next === locale) return;
+    const select = $("language");
+    if (!select) return;
+    select.value = next;
+    switchLanguage();
+  });
 }
 try {
   start(readProfile());

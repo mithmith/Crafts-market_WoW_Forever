@@ -8,44 +8,47 @@
 
 <p align="center">
   <a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">
-    <img alt="Открыть проект" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-GitHub_Pages-eabb7a?style=for-the-badge&amp;labelColor=0e2124&amp;logo=githubpages&amp;logoColor=eabb7a">
+    <img alt="Open project" src="https://img.shields.io/badge/Open_project-GitHub_Pages-eabb7a?style=for-the-badge&amp;labelColor=0e2124&amp;logo=githubpages&amp;logoColor=eabb7a">
+  </a>
+  <a href="README.RU.md">
+    <img alt="Русский" src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-README.RU-eabb7a?style=for-the-badge&amp;labelColor=0e2124">
   </a>
 </p>
 
-В World of Warcraft: Forever готовый предмет на аукционе может стоить дорого, а после материалов, комиссии и залога крафт всё равно уходит в минус. Часть реагентов выгоднее взять у торговца, часть скрафтить самой, и глазами это считать долго.
+In World of Warcraft: Forever a finished item can look expensive on the auction house, yet after materials, the cut, and the deposit the craft still loses money. Some reagents are cheaper from a vendor, some are cheaper to craft yourself, and doing that by eye takes a long time.
 
-**Forever Crafting Market** берёт цены аукциона, считает себестоимость рецепта и подбирает размер партии. Сейчас в репозитории две страницы: кожевенное дело и портняжное дело.
+**Forever Crafting Market** takes auction prices, works out the recipe cost, and picks a batch size. The repository currently has two pages: leatherworking and tailoring.
 
-Это обычные HTML-файлы. Аддон, персонаж и сборка проекта не нужны.
+These are ordinary HTML files. You do not need an addon, a character, or a project build.
 
-## Как пользоваться
+## How to use it
 
-Откройте [`forever_leatherworking.html`](forever_leatherworking.html) или [`forever_tailoring.html`](forever_tailoring.html) в браузере. Без сети страница считает по встроенному снимку. Свежие цены, иконки и подсказки требуют интернет: данные приходят с [auctionhouse.tk.gg](https://auctionhouse.tk.gg/data/).
+Open [`forever_leatherworking.html`](forever_leatherworking.html) or [`forever_tailoring.html`](forever_tailoring.html) in a browser. Offline, the page calculates from the bundled snapshot. Fresh prices, icons, and tooltips need the internet: the data comes from [auctionhouse.tk.gg](https://auctionhouse.tk.gg/data/).
 
-Сначала выберите регион, тип мира и фракцию. Кнопка «Обновить цены» запрашивает новый снимок. Во встроенных данных стоит рынок EU, Normal, аукцион Alliance.
+First choose the region, realm type, and faction. The Refresh prices button asks for a new snapshot. The bundled data uses the EU, Normal, Alliance auction house.
 
-Дальше можно переключить язык, способ оценки продажи и закупку у NPC или крафт материалов. В блоке «Расчёт партии, комиссия и депозит» задаются бюджет, доля спроса, лимит крафтов и ставки аукциона. Исходные значения такие: бюджет 50 золотых, доля спроса 10%, лимит 50 крафтов, комиссия 5%, срок лота 24 часа.
+After that you can switch the language, the sale price estimate, and whether to buy from an NPC or craft the materials. The Batch calculation, fee and deposit block sets the budget, demand share, craft limit, and auction house rates. The starting values are a 50 gold budget, 10% demand share, 50 craft limit, 5% fee, and a 24 hour listing.
 
-Поиск понимает русские и английские названия, плюс ID предмета. Таблицу можно фильтровать, скрывать невыгодные рецепты и оставлять только избранное. Нажатие на название открывает разбор затрат и историю за сутки. Иконка ведёт на Wowhead, наведение показывает описание.
+Search understands Russian and English names, plus the item ID. You can filter the table, hide unprofitable recipes, and keep only favorites. Clicking a name opens the cost breakdown and the history for the last day. The icon opens Wowhead, and hovering shows the description.
 
-Список закупок собирает выбранные рецепты и умеет скачать CSV.
+The shopping list collects the selected recipes and can download a CSV.
 
-## Как считается прибыль
+## How profit is calculated
 
-Для каждого рецепта страница перебирает целые партии в пределах бюджета, лимита и выбранной доли продаж за сутки. Берётся вариант с наибольшей положительной прибылью, с учётом залога на все лоты.
+For each recipe the page tries whole batches within the budget, the limit, and the chosen share of daily sales. It keeps the option with the highest positive profit, including the deposit on every listing.
 
-Себестоимость материала выбирается из трёх путей. Его можно купить на аукционе, купить у NPC или скрафтить целыми партиями с учётом остатков. Один реагент страница берёт целиком из одного источника. Несколько рецептов вместе она тоже не считает.
+Material cost is chosen from three paths. You can buy it on the auction house, buy it from an NPC, or craft it in whole batches while leftover materials are reused. The page takes one reagent entirely from one source. It also does not cost several recipes together.
 
-Цена в таблице означает минимальную цену выставленного лота. Подтверждённых сделок в данных нет. Продажи за 24 часа GoldScout восстанавливает по снимкам аукциона.
+The price in the table is the lowest listed auction price. The data has no confirmed sales. GoldScout rebuilds 24 hour sales from auction snapshots.
 
-Фильтр «Выгодные» берёт пороги ROI от 15%, прибыль от 15 серебра и продажи от 5 штук за сутки.
+The Profitable filter uses ROI from 15%, profit from 15 silver, and sales from 5 items per day.
 
-## Насколько можно доверять расчётам
+## How far to trust the numbers
 
-Снимки рынка обновляются примерно раз в час. RP и RP-PvP GoldScout помечает предположительно. На Hardcore лотов может не быть.
+Market snapshots update about once an hour. GoldScout marks RP and RP-PvP as estimated. Hardcore may have no listings.
 
-Расчёт не знает, изучен ли рецепт у персонажа, привязан ли предмет и есть ли товар у NPC прямо сейчас. Это нужно проверить в игре.
+The calculation does not know whether the character has learned the recipe, whether the item is bound, or whether the NPC currently has the goods. That still needs a check in game.
 
-На контрольном снимке eu-2-111 кожевенная страница при стандартных параметрах даёт 513 строк, 234 оценки, 13 выгодных рецептов и 38 партий. Во встроенном каталоге портняжного дела 418 рецептов.
+On the eu-2-111 control snapshot, the leatherworking page with default settings gives 513 rows, 234 estimates, 13 profitable recipes, and 38 batches. The bundled tailoring catalog has 418 recipes.
 
-Настройки, избранное и список закупок хранятся в браузере.
+Settings, favorites, and the shopping list are stored in the browser.
