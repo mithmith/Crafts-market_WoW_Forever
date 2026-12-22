@@ -3,7 +3,12 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">Open the calculator</a></strong> · <a href="README.RU.md">Русский</a>
+  <a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">
+    <img alt="Open the calculator" src="https://img.shields.io/badge/Open_the_calculator-GitHub_Pages-eabb7a?style=for-the-badge&amp;labelColor=0e2124&amp;logo=githubpages&amp;logoColor=eabb7a">
+  </a>
+  <a href="README.RU.md">
+    <img alt="Русский" src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-README.RU-eabb7a?style=for-the-badge&amp;labelColor=0e2124">
+  </a>
 </p>
 
 **Arcanite or Legionite?** Your transmute is up, you’ve got 15g in your bags, and Legionite sells for more. Can you afford the mats?

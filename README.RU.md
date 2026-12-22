@@ -3,7 +3,12 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">Открыть калькулятор</a></strong> · <a href="README.md">English</a>
+  <a href="https://mithmith.github.io/Crafts-market_WoW_Forever/">
+    <img alt="Открыть калькулятор" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C_%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-GitHub_Pages-eabb7a?style=for-the-badge&amp;labelColor=0e2124&amp;logo=githubpages&amp;logoColor=eabb7a">
+  </a>
+  <a href="README.md">
+    <img alt="English" src="https://img.shields.io/badge/English-README-eabb7a?style=for-the-badge&amp;labelColor=0e2124">
+  </a>
 </p>
 
 **Арканит или легионит?** Трансмут снова доступен, в сумке 15 голды. На ауке легионит стоит дороже. Хватит ли денег на реагенты?
