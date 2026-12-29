@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
-<title>Forever Crafting Market · v4.6</title>
+<title>Forever Crafting Market · v4.8</title>
 <style>
 * {
   box-sizing: border-box;
@@ -666,7 +666,7 @@ html.emoji #language {
 </style>
 <main id="app"></main>
 <!--
-FOREVER CRAFTING MARKET v4.6  |  Руководство по созданию копии
+FOREVER CRAFTING MARKET v4.8  |  Руководство по созданию копии
 
 Сохраните копию HTML. Для новой профессии замените JSON в блоках ниже.
 Сценарий запускается и через file://. Сборка и сторонние библиотеки не нужны.
@@ -3794,7 +3794,7 @@ FOREVER CRAFTING MARKET v4.6  |  Руководство по созданию к
 }
 </script>
 <script type="application/json" id="data-templates">
-{"ru":"\u003cheader>\u003cdiv class=profession-head>{{icon}}\u003cdiv>\u003cdiv class=brand>WOW FOREVER　 /　 CRAFTING MARKET\u003c/div>\u003ch1>{{profession}}\u003c/h1>\u003c/div>\u003c/div>\u003cdiv class=row>\u003cselect id=language aria-label=\"Language / Язык\">\u003coption value=ru>🇷🇺 RU · Русский\u003c/option>\u003coption value=en>🇺🇸 EN · English\u003c/option>\u003c/select>\u003cbutton id=cart class=primary>Список закупок · 0\u003c/button>\u003c/div>\u003c/header>\n\u003csection>\u003cdiv class=row>\u003cinput type=hidden id=market>\u003clabel>Регион\u003cselect id=region>\u003c/select>\u003c/label>\u003clabel>Тип мира\u003cselect id=realm>\u003c/select>\u003c/label>\u003clabel>Фракция\u003cselect id=faction>\u003c/select>\u003c/label>\u003cbutton id=refresh class=gold-outline>↻ Обновить цены\u003c/button>\u003clabel>Цена продажи\u003cselect id=mode>\u003coption value=safe>Минимум из AH и средней\u003c/option>\u003coption value=ask>Текущая AH\u003c/option>\u003coption value=avg>Средняя продаж за 24 ч\u003c/option>\u003c/select>\u003c/label>\u003clabel>\u003cinput type=checkbox id=npc checked> Покупка у NPC\u003c/label>\u003clabel>\u003cinput type=checkbox id=sub checked> Крафт материалов\u003c/label>\u003c/div>\u003cdiv id=status role=status>\u003c/div>\u003c/section>\n\u003cdiv id=favWarning role=status class=neg>\u003c/div>\u003cdiv class=cards id=stats>\u003c/div>\n\u003cdetails>\u003csummary>Расчёт партии, комиссия и депозит\u003c/summary>\u003cdiv class=row style=\"margin:12px 0\">\n\u003clabel>Бюджет, g\u003cinput type=number id=budget value=50 min=0 step=.1>\u003c/label>\u003clabel>Доля спроса, %\u003cinput type=number id=share value=10 min=0 max=100>\u003c/label>\u003clabel>Лимит крафтов\u003cinput type=number id=limit value=50 min=1 max=500>\u003c/label>\u003clabel>Комиссия, %\u003cinput type=number id=fee value=5 min=0 max=100 step=.1>\u003c/label>\u003clabel>Срок лота\u003cselect id=hours>\u003coption value=\"8\">8 ч\u003c/option>\u003coption value=\"12\">12 ч\u003c/option>\u003coption selected value=\"24\">24 ч\u003c/option>\u003c/select>\u003c/label>\u003clabel>Залог, % за час\u003cinput type=number id=rate value=2.5 min=0 step=.1>\u003c/label>\u003clabel>Мин. залог, c\u003cinput type=number id=minimum value=100 min=0>\u003c/label>\u003clabel>Срывов на лот\u003cinput type=number id=fails value=0 min=0>\u003c/label>\u003c/div>\u003csmall>Ставки ориентировочные. Залог возвращается при продаже. В расходах только потери за указанные срывы. Один крафт считается одним лотом. При смене рынка ставки комиссии и залога сбрасываются по фракции.\u003c/small>\u003c/details>\n\u003cdiv class=row>\u003cinput id=query placeholder=\"Поиск предмета или материала\" style=\"width:260px\">\u003cselect id=cat>\u003c/select>\u003cselect id=filter>\u003coption value=all>Все рецепты\u003c/option>\u003coption value=win>Выгодные\u003c/option>\u003coption value=batch>Есть партия\u003c/option>\u003coption value=missing>Без оценки\u003c/option>\u003c/select>\u003clabel>Мин. ROI, %\u003cinput id=roi type=number>\u003c/label>\u003clabel>Прибыль от, s\u003cinput id=minp type=number>\u003c/label>\u003clabel>Продано от\u003cinput id=sales type=number min=0>\u003c/label>\u003clabel class=compactCheck>\u003cinput type=checkbox id=hideLoss>\u003cspan>Скрыть\u003cbr>невыгодные\u003c/span>\u003c/label>\u003clabel class=\"compactCheck favFilter\">\u003cinput type=checkbox id=favOnly>\u003cspan>Показать\u003cbr>избранное \u003cspan id=favCount>\u003c/span>\u003c/span>\u003c/label>\u003cbutton id=reset class=gold-outline>Сброс фильтров\u003c/button>\u003c/div>\n\u003cdiv class=scroll>\u003ctable>\u003cthead id=head>\u003c/thead>\u003ctbody id=rows>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cdiv id=count class=dim>\u003c/div>\n\u003cdetails>\u003csummary>Как читать расчёт и какие есть ограничения\u003c/summary>\n\u003cp>Все рецепты {{profession}}, без профиля персонажа. Нажмите название для разбора затрат и истории. Иконка ведёт на Wowhead. Все суммы считаются в меди. AH — минимальная цена единицы, продажа — оценка за весь выход крафта. ROI = прибыль / материалы. Средняя цена = оборот / проданные единицы. Спрос оценён GoldScout, ноль и отсутствие данных различаются.\u003c/p>\n\u003cp>Для каждого рецепта отдельно перебираются целые партии до лимита, бюджета и выбранной доли продаж за сутки. Выбирается наибольшая положительная прибыль с учётом залога на все лоты. При закупке на AH модель ограничивает объём запасом в пределах +5% и оценивает его по минимальной цене. Реальная закупка может обойтись дороже. D/S — продажи за сутки / выставлено. Для единичной оценки ограничение глубины отключено.\u003c/p>\n\u003cp>Для каждого компонента сравниваются полная покупка на AH, NPC и производство целыми крафтами с использованием остатков. Смешанные закупки и глобальная оптимизация нескольких рецептов не выполняются. Наличие товаров NPC, изученность, привязку предметов и возможность продажи проверьте в игре. История показывает расчёт по почасовым предложениям, без проверки прошлых объёмов. Текущие ставки и цены NPC применены ко всем часам.\u003c/p>\u003c/details>\n\u003cfooter>\u003cp>* RP и RP-PvP определены GoldScout предположительно. На хардкорном рынке может не быть лотов.\u003c/p>\u003cp>Наведите курсор на предмет или материал для просмотра описания Wowhead. Поиск понимает оба языка и ID предмета.\u003c/p>\u003ca href=\"https://auctionhouse.tk.gg/data/\" target=_blank>GoldScout ↗\u003c/a> · Снимки рынка обновляются примерно раз в час. Цены и продажи не гарантированы. Настройки и корзина сохраняются в браузере.\u003c/footer>\n\u003cdialog id=dlg>\u003cbutton class=close data-action=\"close\">✕\u003c/button>\u003cdiv id=body>\u003c/div>\u003c/dialog>\n","en":"\u003cheader>\u003cdiv class=profession-head>{{icon}}\u003cdiv>\u003cdiv class=brand>WOW FOREVER　 /　 CRAFTING MARKET\u003c/div>\u003ch1>{{profession}}\u003c/h1>\u003c/div>\u003c/div>\u003cdiv class=row>\u003cselect id=language aria-label=\"Language / Язык\">\u003coption value=ru>🇷🇺 RU · Русский\u003c/option>\u003coption value=en>🇺🇸 EN · English\u003c/option>\u003c/select>\u003cbutton id=cart class=primary>Shopping list · 0\u003c/button>\u003c/div>\u003c/header>\n\u003csection>\u003cdiv class=row>\u003cinput type=hidden id=market>\u003clabel>Region\u003cselect id=region>\u003c/select>\u003c/label>\u003clabel>Realm type\u003cselect id=realm>\u003c/select>\u003c/label>\u003clabel>Faction\u003cselect id=faction>\u003c/select>\u003c/label>\u003cbutton id=refresh class=gold-outline>↻ Refresh prices\u003c/button>\u003clabel>Sale price\u003cselect id=mode>\u003coption value=safe>Lower of ask and average\u003c/option>\u003coption value=ask>Current ask\u003c/option>\u003coption value=avg>24h average sale\u003c/option>\u003c/select>\u003c/label>\u003clabel>\u003cinput type=checkbox id=npc checked> Buy from vendors\u003c/label>\u003clabel>\u003cinput type=checkbox id=sub checked> Craft reagents\u003c/label>\u003c/div>\u003cdiv id=status role=status>\u003c/div>\u003c/section>\n\u003cdiv id=favWarning role=status class=neg>\u003c/div>\u003cdiv class=cards id=stats>\u003c/div>\n\u003cdetails>\u003csummary>Batch size, auction cut and deposit\u003c/summary>\u003cdiv class=row style=\"margin:12px 0\">\n\u003clabel>Budget, g\u003cinput type=number id=budget value=50 min=0 step=.1>\u003c/label>\u003clabel>Demand share, %\u003cinput type=number id=share value=10 min=0 max=100>\u003c/label>\u003clabel>Craft limit\u003cinput type=number id=limit value=50 min=1 max=500>\u003c/label>\u003clabel>AH cut, %\u003cinput type=number id=fee value=5 min=0 max=100 step=.1>\u003c/label>\u003clabel>Listing duration\u003cselect id=hours>\u003coption value=\"8\">8 h\u003c/option>\u003coption value=\"12\">12 h\u003c/option>\u003coption selected value=\"24\">24 h\u003c/option>\u003c/select>\u003c/label>\u003clabel>Deposit, % per hour\u003cinput type=number id=rate value=2.5 min=0 step=.1>\u003c/label>\u003clabel>Min. deposit, c\u003cinput type=number id=minimum value=100 min=0>\u003c/label>\u003clabel>Failed listings per lot\u003cinput type=number id=fails value=0 min=0>\u003c/label>\u003c/div>\u003csmall>Rates are estimates. A sale refunds the deposit. Only failed listings count as costs. One craft is one lot. Switching markets restores the faction defaults for the cut and deposit rate.\u003c/small>\u003c/details>\n\u003cdiv class=row>\u003cinput id=query placeholder=\"Find item or reagent\" style=\"width:260px\">\u003cselect id=cat>\u003c/select>\u003cselect id=filter>\u003coption value=all>All recipes\u003c/option>\u003coption value=win>Profitable\u003c/option>\u003coption value=batch>Batch available\u003c/option>\u003coption value=missing>Unpriced\u003c/option>\u003c/select>\u003clabel>Min. ROI, %\u003cinput id=roi type=number>\u003c/label>\u003clabel>Min. profit, s\u003cinput id=minp type=number>\u003c/label>\u003clabel>Min. sold\u003cinput id=sales type=number min=0>\u003c/label>\u003clabel class=compactCheck>\u003cinput type=checkbox id=hideLoss>\u003cspan>Hide\u003cbr>unprofitable\u003c/span>\u003c/label>\u003clabel class=\"compactCheck favFilter\">\u003cinput type=checkbox id=favOnly>\u003cspan>Show\u003cbr>favorites \u003cspan id=favCount>\u003c/span>\u003c/span>\u003c/label>\u003cbutton id=reset class=gold-outline>Reset filters\u003c/button>\u003c/div>\n\u003cdiv class=scroll>\u003ctable>\u003cthead id=head>\u003c/thead>\u003ctbody id=rows>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cdiv id=count class=dim>\u003c/div>\n\u003cdetails>\u003csummary>How estimates work and their limits\u003c/summary>\n\u003cp>Includes all {{profession}} recipes, without character filtering. Click a name for costs and history. Icons link to Wowhead. Calculations use copper. AH is the lowest unit price. Sale covers the full output of one craft. ROI = profit / materials. Average price = turnover / units sold. GoldScout estimates demand. Missing data differs from zero.\u003c/p>\n\u003cp>Each recipe is optimized separately within the craft limit, budget and selected share of daily sales. The most profitable batch must cover deposits for all lots. Purchases are capped at the volume within 5% of the lowest ask and priced at that ask. Actual costs may be higher. D/S = daily sales / listed units. Single-craft estimates ignore market depth.\u003c/p>\n\u003cp>Each reagent is bought entirely from the AH or a vendor, or crafted in whole batches using leftovers. Mixed sourcing and joint optimization across recipes are excluded. Check vendor stock, recipe knowledge, item binding and tradability in game. History uses hourly asks without checking past stock, with current rates and vendor prices throughout.\u003c/p>\u003c/details>\n\u003cfooter>\u003cp>* RP and RP-PvP are inferred by GoldScout. Hardcore may have no listings.\u003c/p>\u003cp>Hover over an item or reagent to see its Wowhead description. Search accepts both languages and item IDs.\u003c/p>\u003ca href=\"https://auctionhouse.tk.gg/data/\" target=_blank>GoldScout ↗\u003c/a> · Market snapshots update roughly hourly. Prices and sales are estimates. Settings and the shopping list are saved in this browser.\u003c/footer>\n\u003cdialog id=dlg>\u003cbutton class=close data-action=\"close\">✕\u003c/button>\u003cdiv id=body>\u003c/div>\u003c/dialog>\n"}
+{"ru":"\u003cheader>\u003cdiv class=profession-head>{{icon}}\u003cdiv>\u003cdiv class=brand>WOW FOREVER　 /　 CRAFTING MARKET\u003c/div>\u003ch1>{{profession}}\u003c/h1>\u003c/div>\u003c/div>\u003cdiv class=row>\u003cselect id=language aria-label=\"Language / Язык\">\u003coption value=ru>🇷🇺 RU · Русский\u003c/option>\u003coption value=en>🇺🇸 EN · English\u003c/option>\u003c/select>\u003cbutton id=cart class=primary>Список закупок · 0\u003c/button>\u003c/div>\u003c/header>\n\u003csection>\u003cdiv class=row>\u003cinput type=hidden id=market>\u003clabel>Регион\u003cselect id=region>\u003c/select>\u003c/label>\u003clabel>Тип мира\u003cselect id=realm>\u003c/select>\u003c/label>\u003clabel>Фракция\u003cselect id=faction>\u003c/select>\u003c/label>\u003cbutton id=refresh class=gold-outline>↻ Обновить цены\u003c/button>\u003clabel>Цена продажи\u003cselect id=mode>\u003coption value=safe>Минимум из AH и средней\u003c/option>\u003coption value=ask>Текущая AH\u003c/option>\u003coption value=avg>Средняя продаж за 24 ч\u003c/option>\u003c/select>\u003c/label>\u003clabel>\u003cinput type=checkbox id=npc checked> Покупка у NPC\u003c/label>\u003clabel>\u003cinput type=checkbox id=sub checked> Крафт материалов\u003c/label>\u003c/div>\u003cdiv id=status role=status>\u003c/div>\u003c/section>\n\u003cdiv id=favWarning role=status class=neg>\u003c/div>\u003cdiv class=cards id=stats>\u003c/div>\n\u003cdetails>\u003csummary>Расчёт партии, комиссия и депозит\u003c/summary>\u003cdiv class=row style=\"margin:12px 0\">\n\u003clabel>Бюджет, g\u003cinput type=number id=budget value=50 min=0 step=.1>\u003c/label>\u003clabel>Доля спроса, %\u003cinput type=number id=share value=10 min=0 max=100>\u003c/label>\u003clabel>Лимит крафтов\u003cinput type=number id=limit value=50 min=1 max=500>\u003c/label>\u003clabel>Комиссия, %\u003cinput type=number id=fee value=5 min=0 max=100 step=.1>\u003c/label>\u003clabel>Срок лота\u003cselect id=hours>\u003coption value=\"8\">8 ч\u003c/option>\u003coption value=\"12\">12 ч\u003c/option>\u003coption selected value=\"24\">24 ч\u003c/option>\u003c/select>\u003c/label>\u003clabel>Залог, % за час\u003cinput type=number id=rate value=2.5 min=0 step=.1>\u003c/label>\u003clabel>Мин. залог, c\u003cinput type=number id=minimum value=100 min=0>\u003c/label>\u003clabel>Срывов на лот\u003cinput type=number id=fails value=0 min=0>\u003c/label>\u003c/div>\u003csmall>Ставки ориентировочные. Залог возвращается при продаже. В расходах только потери за указанные срывы. Один крафт считается одним лотом. При смене рынка ставки комиссии и залога сбрасываются по фракции.\u003c/small>\u003c/details>\n\u003cdiv class=row>\u003cinput id=query placeholder=\"Поиск предмета или материала\" style=\"width:260px\">\u003cselect id=cat>\u003c/select>\u003cselect id=filter>\u003coption value=all>Все рецепты\u003c/option>\u003coption value=win>Выгодные\u003c/option>\u003coption value=batch>Есть партия\u003c/option>\u003coption value=missing>Без оценки\u003c/option>\u003c/select>\u003clabel>Мин. ROI, %\u003cinput id=roi type=number>\u003c/label>\u003clabel>Прибыль от, s\u003cinput id=minp type=number>\u003c/label>\u003clabel>Продано от\u003cinput id=sales type=number min=0>\u003c/label>\u003clabel class=compactCheck>\u003cinput type=checkbox id=hideLoss>\u003cspan>Скрыть\u003cbr>невыгодные\u003c/span>\u003c/label>\u003clabel class=\"compactCheck favFilter\">\u003cinput type=checkbox id=favOnly>\u003cspan>Показать\u003cbr>избранное \u003cspan id=favCount>\u003c/span>\u003c/span>\u003c/label>\u003cbutton id=reset class=gold-outline>Сброс фильтров\u003c/button>\u003c/div>\n\u003cdiv class=scroll>\u003ctable>\u003cthead id=head>\u003c/thead>\u003ctbody id=rows>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cdiv id=count class=dim>\u003c/div>\n\u003cdetails>\u003csummary>Как читать расчёт и какие есть ограничения\u003c/summary>\n\u003cp>Все рецепты {{profession}}, без профиля персонажа. Нажмите название для разбора затрат и истории. Иконка ведёт на Wowhead. Все суммы считаются в меди. AH — минимальная цена единицы, продажа — оценка за весь выход крафта. ROI = прибыль / материалы. Средняя цена = оборот / проданные единицы. Спрос оценён GoldScout, ноль и отсутствие данных различаются.\u003c/p>\n\u003cp>Для каждого рецепта отдельно перебираются целые партии до лимита, бюджета и выбранной доли продаж за сутки. Выбирается наибольшая положительная прибыль с учётом залога на все лоты. При закупке на AH модель ограничивает объём запасом в пределах +5% и оценивает его по минимальной цене. Реальная закупка может обойтись дороже. D/S — продажи за сутки / выставлено. Для единичной оценки ограничение глубины отключено.\u003c/p>\n\u003cp>Для каждого компонента сравниваются полная покупка на AH, NPC и производство целыми крафтами с использованием остатков. В карточке рецепта отдельно сравниваются покупка готового выхода, покупка компонентов из рецепта и крафт. Количество выхода берётся из рецепта. Закупка в карточке показывает самый дешёвый способ, а себестоимость в таблице считает крафт. Смешанные закупки и глобальная оптимизация нескольких рецептов не выполняются. Наличие товаров NPC, изученность, привязку предметов и возможность продажи проверьте в игре. История показывает расчёт по почасовым предложениям, без проверки прошлых объёмов. Текущие ставки и цены NPC применены ко всем часам.\u003c/p>\u003c/details>\n\u003cfooter>\u003cp>* RP и RP-PvP определены GoldScout предположительно. На хардкорном рынке может не быть лотов.\u003c/p>\u003cp>Наведите курсор на предмет или материал для просмотра описания Wowhead. Поиск понимает оба языка и ID предмета.\u003c/p>\u003ca href=\"https://auctionhouse.tk.gg/data/\" target=_blank>GoldScout ↗\u003c/a> · Снимки рынка обновляются примерно раз в час. Цены и продажи не гарантированы. Настройки и корзина сохраняются в браузере.\u003c/footer>\n\u003cdialog id=dlg>\u003cbutton class=close data-action=\"close\">✕\u003c/button>\u003cdiv id=body>\u003c/div>\u003c/dialog>\n","en":"\u003cheader>\u003cdiv class=profession-head>{{icon}}\u003cdiv>\u003cdiv class=brand>WOW FOREVER　 /　 CRAFTING MARKET\u003c/div>\u003ch1>{{profession}}\u003c/h1>\u003c/div>\u003c/div>\u003cdiv class=row>\u003cselect id=language aria-label=\"Language / Язык\">\u003coption value=ru>🇷🇺 RU · Русский\u003c/option>\u003coption value=en>🇺🇸 EN · English\u003c/option>\u003c/select>\u003cbutton id=cart class=primary>Shopping list · 0\u003c/button>\u003c/div>\u003c/header>\n\u003csection>\u003cdiv class=row>\u003cinput type=hidden id=market>\u003clabel>Region\u003cselect id=region>\u003c/select>\u003c/label>\u003clabel>Realm type\u003cselect id=realm>\u003c/select>\u003c/label>\u003clabel>Faction\u003cselect id=faction>\u003c/select>\u003c/label>\u003cbutton id=refresh class=gold-outline>↻ Refresh prices\u003c/button>\u003clabel>Sale price\u003cselect id=mode>\u003coption value=safe>Lower of ask and average\u003c/option>\u003coption value=ask>Current ask\u003c/option>\u003coption value=avg>24h average sale\u003c/option>\u003c/select>\u003c/label>\u003clabel>\u003cinput type=checkbox id=npc checked> Buy from vendors\u003c/label>\u003clabel>\u003cinput type=checkbox id=sub checked> Craft reagents\u003c/label>\u003c/div>\u003cdiv id=status role=status>\u003c/div>\u003c/section>\n\u003cdiv id=favWarning role=status class=neg>\u003c/div>\u003cdiv class=cards id=stats>\u003c/div>\n\u003cdetails>\u003csummary>Batch size, auction cut and deposit\u003c/summary>\u003cdiv class=row style=\"margin:12px 0\">\n\u003clabel>Budget, g\u003cinput type=number id=budget value=50 min=0 step=.1>\u003c/label>\u003clabel>Demand share, %\u003cinput type=number id=share value=10 min=0 max=100>\u003c/label>\u003clabel>Craft limit\u003cinput type=number id=limit value=50 min=1 max=500>\u003c/label>\u003clabel>AH cut, %\u003cinput type=number id=fee value=5 min=0 max=100 step=.1>\u003c/label>\u003clabel>Listing duration\u003cselect id=hours>\u003coption value=\"8\">8 h\u003c/option>\u003coption value=\"12\">12 h\u003c/option>\u003coption selected value=\"24\">24 h\u003c/option>\u003c/select>\u003c/label>\u003clabel>Deposit, % per hour\u003cinput type=number id=rate value=2.5 min=0 step=.1>\u003c/label>\u003clabel>Min. deposit, c\u003cinput type=number id=minimum value=100 min=0>\u003c/label>\u003clabel>Failed listings per lot\u003cinput type=number id=fails value=0 min=0>\u003c/label>\u003c/div>\u003csmall>Rates are estimates. A sale refunds the deposit. Only failed listings count as costs. One craft is one lot. Switching markets restores the faction defaults for the cut and deposit rate.\u003c/small>\u003c/details>\n\u003cdiv class=row>\u003cinput id=query placeholder=\"Find item or reagent\" style=\"width:260px\">\u003cselect id=cat>\u003c/select>\u003cselect id=filter>\u003coption value=all>All recipes\u003c/option>\u003coption value=win>Profitable\u003c/option>\u003coption value=batch>Batch available\u003c/option>\u003coption value=missing>Unpriced\u003c/option>\u003c/select>\u003clabel>Min. ROI, %\u003cinput id=roi type=number>\u003c/label>\u003clabel>Min. profit, s\u003cinput id=minp type=number>\u003c/label>\u003clabel>Min. sold\u003cinput id=sales type=number min=0>\u003c/label>\u003clabel class=compactCheck>\u003cinput type=checkbox id=hideLoss>\u003cspan>Hide\u003cbr>unprofitable\u003c/span>\u003c/label>\u003clabel class=\"compactCheck favFilter\">\u003cinput type=checkbox id=favOnly>\u003cspan>Show\u003cbr>favorites \u003cspan id=favCount>\u003c/span>\u003c/span>\u003c/label>\u003cbutton id=reset class=gold-outline>Reset filters\u003c/button>\u003c/div>\n\u003cdiv class=scroll>\u003ctable>\u003cthead id=head>\u003c/thead>\u003ctbody id=rows>\u003c/tbody>\u003c/table>\u003c/div>\n\u003cdiv id=count class=dim>\u003c/div>\n\u003cdetails>\u003csummary>How estimates work and their limits\u003c/summary>\n\u003cp>Includes all {{profession}} recipes, without character filtering. Click a name for costs and history. Icons link to Wowhead. Calculations use copper. AH is the lowest unit price. Sale covers the full output of one craft. ROI = profit / materials. Average price = turnover / units sold. GoldScout estimates demand. Missing data differs from zero.\u003c/p>\n\u003cp>Each recipe is optimized separately within the craft limit, budget and selected share of daily sales. The most profitable batch must cover deposits for all lots. Purchases are capped at the volume within 5% of the lowest ask and priced at that ask. Actual costs may be higher. D/S = daily sales / listed units. Single-craft estimates ignore market depth.\u003c/p>\n\u003cp>Each reagent is bought entirely from the AH or a vendor, or crafted in whole batches using leftovers. The recipe card also compares buying the finished output, buying the listed reagents, and crafting. Output quantity comes from the recipe. The card shopping list uses the cheapest way, while table cost still uses crafting. Mixed sourcing and joint optimization across recipes are excluded. Check vendor stock, recipe knowledge, item binding and tradability in game. History uses hourly asks without checking past stock, with current rates and vendor prices throughout.\u003c/p>\u003c/details>\n\u003cfooter>\u003cp>* RP and RP-PvP are inferred by GoldScout. Hardcore may have no listings.\u003c/p>\u003cp>Hover over an item or reagent to see its Wowhead description. Search accepts both languages and item IDs.\u003c/p>\u003ca href=\"https://auctionhouse.tk.gg/data/\" target=_blank>GoldScout ↗\u003c/a> · Market snapshots update roughly hourly. Prices and sales are estimates. Settings and the shopping list are saved in this browser.\u003c/footer>\n\u003cdialog id=dlg>\u003cbutton class=close data-action=\"close\">✕\u003c/button>\u003cdiv id=body>\u003c/div>\u003c/dialog>\n"}
 </script>
 <script type="module">
 // Contract: only adapters understand the provider's raw JSON.
@@ -3884,19 +3884,112 @@ const GoldScout = {
 };
 function createRepository() {
   const cache = new Map();
+  const inflight = new Map();
+  const timeoutMs = 40000;
+  function pause(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+  function timeoutSignal() {
+    if (AbortSignal.timeout) return AbortSignal.timeout(timeoutMs);
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), timeoutMs);
+    return controller.signal;
+  }
+  function canRetry(error) {
+    const status = Number(error?.status);
+    if (status === 400 || status === 401 || status === 403 || status === 404) return false;
+    if (error?.message === "Empty or mismatched market" || error?.message === "Invalid auction snapshot")
+      return false;
+    return true;
+  }
+  function openStore() {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open("forever.markets", 2);
+      open.onupgradeneeded = () => {
+        if (!open.result.objectStoreNames.contains("snapshots"))
+          open.result.createObjectStore("snapshots");
+      };
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+  }
+  async function readStored(key) {
+    try {
+      const db = await openStore();
+      const row = await new Promise((resolve, reject) => {
+        const req = db.transaction("snapshots").objectStore("snapshots").get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      if (!row?.market || row.market.house?.key !== key) return null;
+      return {
+        market: row.market,
+        quotes: GoldScout.market(row.market),
+        time: row.time,
+        cached: true,
+        stored: true,
+      };
+    } catch {
+      return null;
+    }
+  }
+  async function writeStored(key, market, time) {
+    try {
+      const db = await openStore();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("snapshots", "readwrite");
+        tx.objectStore("snapshots").put({ market, time }, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch {}
+  }
+  async function download(key, force) {
+    let lastError;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const response = await fetch("https://auctionhouse.tk.gg/api/m/" + key, {
+          signal: timeoutSignal(),
+          cache: attempt > 1 ? "reload" : force ? "no-cache" : "default",
+          credentials: "omit",
+        });
+        if (!response.ok) {
+          const error = Error(String(response.status));
+          error.status = response.status;
+          throw error;
+        }
+        const market = await response.json();
+        if (market?.house?.key !== key || !Array.isArray(market.items))
+          throw Error("Empty or mismatched market");
+        const result = { market, quotes: GoldScout.market(market), time: Date.now() };
+        cache.set(key, result);
+        writeStored(key, market, result.time);
+        return result;
+      } catch (error) {
+        lastError = error;
+        if (attempt === 3 || !canRetry(error)) break;
+        await pause(400 * attempt * attempt);
+      }
+    }
+    throw lastError;
+  }
   return async (key, force = false) => {
     const hit = cache.get(key);
     if (!force && hit && Date.now() - hit.time < 3600000) return { ...hit, cached: true };
-    const response = await fetch("https://auctionhouse.tk.gg/api/m/" + key, {
-      signal: AbortSignal.timeout(25000),
-      cache: force ? "no-cache" : "default",
-    });
-    if (!response.ok) throw Error(response.status);
-    const market = await response.json();
-    if (market?.house?.key !== key || !market.items?.length) throw Error("Empty or mismatched market");
-    const result = { market, quotes: GoldScout.market(market), time: Date.now() };
-    cache.set(key, result);
-    return result;
+    if (inflight.has(key)) return inflight.get(key);
+    const job = download(key, force)
+      .catch(async (error) => {
+        if (!force) {
+          const stored = await readStored(key);
+          if (stored) return stored;
+        }
+        throw error;
+      })
+      .finally(() => inflight.delete(key));
+    inflight.set(key, job);
+    return job;
   };
 }
 function createStorage(profile) {
@@ -4091,7 +4184,62 @@ function createEngine(db, M, opt) {
       return s - Math.floor((s * opt.fee) / 100) - p.cost - computeDeposit(r) * opt.fails;
     });
   }
-  return { plan, compute, basket, historySeries };
+  function buyItem(i, need, depth = false, h = null) {
+    if (!(need > 0)) return { cost: 0, buy: {}, left: {}, steps: [], bad: [] };
+    let best = null,
+      a = price(i, h),
+      v = opt.npc && db.vendor[i];
+    for (let [src, p] of [
+      ["NPC", v],
+      ["AH", a],
+    ]) {
+      if (!(p > 0)) continue;
+      let k = src + i,
+        qty = need,
+        low = src === "AH" && qty > (M[i]?.depth5 ?? 0);
+      if (depth && low) continue;
+      let cost = p * need;
+      if (!best || cost < best.cost)
+        best = {
+          cost,
+          buy: { [k]: { src, i, p, qty } },
+          left: {},
+          steps: [],
+          bad: low ? [i] : [],
+        };
+    }
+    return best;
+  }
+  function buyListed(r, n, depth = false, h = null) {
+    let s = { cost: 0, buy: {}, left: {}, steps: [], bad: [] };
+    for (let { itemId: i, quantity: q } of r.ingredients) {
+      let b = buyItem(i, q * n, depth, h);
+      if (!b) return null;
+      s.cost += b.cost;
+      s.bad.push(...b.bad);
+      for (let [k, v] of Object.entries(b.buy)) {
+        let prev = s.buy[k];
+        s.buy[k] = prev ? { ...v, qty: prev.qty + v.qty } : v;
+      }
+    }
+    return s;
+  }
+  function pickObtain(craft, buy) {
+    if (buy && (!craft || buy.cost < craft.cost)) return buy;
+    return craft || buy || null;
+  }
+  function obtain(r, n, depth = false, h = null) {
+    let got = pickObtain(plan(r, n, depth, h), buyItem(r.item, n * r.qty, depth, h));
+    return got || (depth ? obtain(r, n, false, h) : null);
+  }
+  function variants(r, n, h = null) {
+    return {
+      buy: buyItem(r.item, n * r.qty, false, h),
+      listed: buyListed(r, n, false, h),
+      craft: plan(r, n, false, h),
+    };
+  }
+  return { plan, compute, basket, historySeries, buyItem, buyListed, obtain, variants };
 }
 
 // Selection and ranking are independent of HTML.
@@ -4834,6 +4982,7 @@ function start(profile) {
       n = ++seq;
     $("rows").inert = true;
     $("cart").disabled = true;
+    $("refresh").disabled = true;
     $("status").textContent =
       (en ? "Loading " : "Загрузка ") + k + (en ? "… Showing market " : "… Показан рынок ") + key;
 
@@ -4844,6 +4993,7 @@ function start(profile) {
       if (n !== seq) return;
       $("rows").inert = false;
       $("cart").disabled = false;
+      $("refresh").disabled = false;
       $("market").value = key;
       syncMarket();
       if (k !== key) defaults();
@@ -4855,14 +5005,23 @@ function start(profile) {
         " · " +
         new Date(t).toLocaleString(en ? "en-GB" : "ru-RU");
       calculate();
+      return;
     }
 
     if (n !== seq || !response) return;
-    const { market, quotes, cached } = response;
+    $("refresh").disabled = false;
+    const { market, quotes, cached, stored } = response;
     init(
       market,
-      (cached ? (en ? "Cached · " : "Кеш · ") : "") +
-        (en ? "GoldScout · bundled recipes" : "GoldScout · встроенные рецепты"),
+      (stored
+        ? en
+          ? "Saved snapshot · "
+          : "Сохранённый снимок · "
+        : cached
+          ? en
+            ? "Cached · "
+            : "Кеш · "
+          : "") + (en ? "GoldScout · bundled recipes" : "GoldScout · встроенные рецепты"),
       quotes,
     );
   }
@@ -5142,6 +5301,33 @@ function start(profile) {
       "</tbody></table></div>"
     );
   }
+  function compare(r, n) {
+    let v = engine.variants(r, n),
+      rows = [];
+    if (v.buy) rows.push([en ? "Buy finished item" : "Купить готовый предмет", money(v.buy.cost)]);
+    if (v.listed)
+      rows.push([en ? "Buy listed reagents" : "Купить компоненты рецепта", money(v.listed.cost)]);
+    if (v.craft)
+      rows.push([
+        en ? "Craft from cheapest sources" : "Скрафтить из самых дешёвых исходников",
+        money(v.craft.cost),
+      ]);
+    if (!rows.length) return "";
+    return (
+      "<h2>" +
+      (en ? "Variants" : "Варианты") +
+      "</h2>" +
+      table([en ? "Way" : "Способ", en ? "Cost" : "Стоимость"], rows) +
+      (v.buy && v.craft && v.buy.cost < v.craft.cost
+        ? en
+          ? "<p>Buying the finished item is cheaper than crafting.</p>"
+          : "<p>Готовый предмет дешевле купить, чем крафтить.</p>"
+        : "") +
+      (en
+        ? "<p>The shopping list below uses the cheapest way to get the output. Add to list still adds the craft.</p>"
+        : "<p>Закупка ниже берёт самый дешёвый способ получить выход. Кнопка добавляет крафт в общий список.</p>")
+    );
+  }
   function breakdown(b) {
     if (!b)
       return en
@@ -5286,17 +5472,19 @@ function start(profile) {
     );
     function update() {
       let n = Math.floor(num("qty")),
-        b = plan(r, n, true) || plan(r, n);
+        craft = plan(r, n),
+        shop = engine.obtain(r, n);
       $("calc").innerHTML =
         (en ? "<p>Output " : "<p>Выход ") +
         n * r.qty +
         (en ? " units · profit " : " шт. · прибыль ") +
-        gain(b && x.net != null ? n * x.net - b.cost : null) +
+        gain(craft && x.net != null ? n * x.net - craft.cost : null) +
         (en ? " · capital incl. deposit " : " · нужно с залогом ") +
-        money(b ? b.cost + n * (x.deposit + x.lost) : null) +
+        money(craft ? craft.cost + n * (x.deposit + x.lost) : null) +
         "</p>" +
-        breakdown(b);
-      $("add").disabled = !b;
+        compare(r, n) +
+        breakdown(shop);
+      $("add").disabled = !craft;
     }
     $("qty").oninput = update;
     update();

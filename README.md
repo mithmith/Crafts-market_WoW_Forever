@@ -54,7 +54,7 @@ You need another 30s to post the auction. You get that deposit back when it sell
 ## Before you hit the AH
 
 - **What’s moving?** Click **Profitable** to sort by D/S. That’s estimated units sold in 24 hours divided by units listed now. A D/S of 2 means roughly twice as many sold in a day as are currently up for sale.
-- **Bags full of cloth or leather?** Search for a material. Try `Runecloth`, `Рунная ткань` or `14047`. Click an item name to see what goes into it and where the gold goes.
+- **Bags full of cloth or leather?** Search for a material. Try `Runecloth`, `Рунная ткань` or `14047`. Click an item name. The card compares buying the finished item with crafting it and shows the cheaper shopping list.
 - **Missing a recipe?** Click **?** beside the item for known trainers, vendors, quests or drops. Click the icon to open Wowhead.
 - **How many mats do I need?** Set your budget, open a craft and click **Add to list**. Add more recipes and export the combined shopping list as CSV. Star anything you want to find again.
 
